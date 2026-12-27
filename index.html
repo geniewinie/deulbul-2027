@@ -3,10 +3,10 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#fcfaf5">
-<title>들불을 듣다, 기억을 기록하다 | 제주 방애 이야기 지도</title>
-<meta name="description" content="제주 지도에서 마을을 고르고 방애 이야기에 나의 기억을 보태는 제주들불축제 체험 시안입니다.">
-<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<title>들불을 듣다, 기록이 되다 | 2027 제주들불축제 체험 시안</title>
+<meta name="description" content="제주 목소리로 잇는 방애문화, 모두가 기록하는 들불축제">
+<link rel="icon" href="favicon.svg"><link rel="stylesheet" href="style.css?v=2027b">
+<script src="app.js?v=2027b" defer></script>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -25,17 +25,21 @@
 </svg>
 <a href="#towns" class="skip">마을 이야기로 건너뛰기</a>
 <header><div class="wrap head"><a class="brand" href="#home" aria-label="들불을 듣다 처음으로"><svg><use href="#sound"/></svg>들불을 듣다</a>
-<nav aria-label="주요 메뉴"><a href="#towns">목소리 지도</a><a href="#stories">기억 보관함</a><button class="simple" id="about">기록 소개</button></nav>
+<nav aria-label="주요 메뉴"><a href="#towns">마을별 목소리 지도</a><a href="#stories">기억 보관함</a><button class="simple" id="about">기록 소개</button></nav>
 <div class="headtools"><button class="simple enlarge" id="bigger" aria-label="글자 크게 보기" aria-pressed="false">가<span>+</span></button><button class="pill add" data-write><svg><use href="#pen"/></svg>내 기억 보태기</button></div></div></header>
 <main id="home">
 <section class="hero" aria-labelledby="title"><div class="wrap inner">
 <div class="flag"><b></b>2027 제주들불축제 <i></i> 공모전 체험 시안</div>
-<h1 id="title">들불을 듣다<span>,</span><br>기억을 기록하다<span>.</span></h1>
-<p>제주 마을의 목소리로 듣고, 함께 남기는 방애 이야기</p>
+<h1 id="title" aria-label="들불을 듣다, 기록이 되다">들불을 듣다<span>,</span><br>기록이 되다</h1>
+<p>제주 목소리로 잇는 방애문화, <wbr>모두가 기록하는 들불축제</p>
 <div class="actions"><button class="pill warm" id="startListen"><svg><use href="#play"/></svg>두 마을 이어 듣기</button><button class="watch" id="watch"><svg><use href="#film"/></svg>연출 영상 보기</button></div>
 </div></section>
+<section class="annual" aria-labelledby="yearQ"><div class="wrap">
+<div><span>2027년 공통 질문 예시</span><h2 id="yearQ">“당신이 경험한 방애 문화를 들려주세요.”</h2></div>
+<button class="simple" id="ask">다음 해 질문 남기기 <svg><use href="#arrow"/></svg></button>
+</div></section>
 <section class="wrap townSection" id="towns">
-<div class="heading"><div><h2>마을별 목소리 지도</h2><p>지도에서 마을을 골라 방애 이야기를 들어보세요.</p></div><button class="simple mapToggle" id="mapToggle" aria-expanded="false"><svg><use href="#pin"/></svg><span>목록으로 보기</span></button></div>
+<div class="heading"><div><h2>마을별 목소리 지도</h2><p>마을을 고르고 세대별 질문과 해설을 만나 보세요.</p></div><button class="simple mapToggle" id="mapToggle" aria-expanded="false"><svg><use href="#pin"/></svg><span>목록으로 보기</span></button></div>
 <div class="townGrid"><div class="terrain" id="terrain">
 <div class="pins" role="group" aria-label="시범 마을 선택">
 <button class="marker west" data-town="0" aria-pressed="true"><span><svg><use href="#sound"/></svg>어음리</span><b></b></button>
@@ -46,50 +50,67 @@
 <div id="townList" hidden><h3>이야기를 들을 마을</h3><button data-town="0" aria-pressed="true">애월읍 어음리 <svg><use href="#arrow"/></svg></button><button data-town="1" aria-pressed="false">구좌읍 덕천리 <svg><use href="#arrow"/></svg></button></div>
 </div>
 <article id="player">
-<div class="flex spread"><span class="place"><svg><use href="#pin"/></svg><span id="village" aria-live="polite">애월읍 어음리</span></span><span class="caption">채록 전 · 시연용 효과음</span></div>
-<h3 id="question">“그때도 불구경하러 모였어요?”</h3>
+<div class="flex spread"><span class="place"><svg><use href="#pin"/></svg><span id="village" aria-live="polite">애월읍 어음리</span></span><span class="caption">마을 구술 · 채록 전</span></div>
+<div id="generations" aria-label="세대별 질문 예시" role="group"></div>
+<h3 id="question" aria-live="polite">“그때도 불구경하러 모였어요?”</h3>
 <p id="summary"></p>
 <div class="playline"><button class="round" id="playBtn" aria-label="재생"><svg><use href="#play"/></svg></button><div class="wave"><div aria-hidden="true" id="bars"></div><input id="seek" type="range" aria-label="재생 위치" min="0" max="16" value="0" step="0.05"></div><span id="time">0:16</span></div>
 <div class="flex spread under"><span id="playing"></span><button class="simple" id="transcript">해설·자막 보기</button></div>
 <audio id="audio" preload="metadata" src="fire.mp3"></audio>
-<div class="footPlayer"><button class="simple" id="join" data-write><svg><use href="#add"/></svg>이 이야기에 내 기억 보태기</button><button class="simple" id="related">연결된 기록 <span id="relatedCount"></span><svg><use href="#arrow"/></svg></button></div></article>
+<div class="footPlayer"><button class="simple" id="join" data-write><svg><use href="#add"/></svg>내 기억 보태기</button><button class="simple" id="related">연결된 기록 <span id="relatedCount"></span><svg><use href="#arrow"/></svg></button></div></article>
 </div>
-<p class="notice">실제 주민의 제주어 구술을 담기 전 단계입니다. 질문과 해설은 기획 예시이며, 재생되는 소리는 불과 목장의 효과음입니다.</p>
+<p class="notice">※ 어음리와 덕천리는 시범 후보지입니다. 주민의 제주어 구술을 채록하기 전이라 마을별로 불과 목장의 효과음을 들려드립니다.</p>
 </section>
 <section id="stories"><div class="wrap">
-<div class="heading"><div><h2>기억 보관함</h2><p>직접 겪은 일과 전해 들은 이야기, 축제에서의 기억을 모아요.</p></div><button data-write class="pill dark"><svg><use href="#pen"/></svg>기억 보태기</button></div>
+<div class="heading"><div><h2>기억 보관함</h2><p>참여자 기록 · 직접 겪거나 전해 들은 방애와 축제의 기억을 모아요.</p></div><button data-write class="pill dark"><svg><use href="#pen"/></svg>내 기억 보태기</button></div>
 <div class="filters">
-<label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="기록 검색" id="searchBox" placeholder="마을, 시기, 내용 검색"></label>
+<label class="search"><svg><use href="#search"/></svg><input type="search" aria-label="기록 검색" id="searchBox" placeholder="경험 시기, 장소, 내용 검색"></label>
 <select id="fTown" aria-label="이야기 속 마을"><option value="">모든 마을</option><option>어음리</option><option>덕천리</option><option>기타·미상</option></select>
 <select id="fHow" aria-label="경험 경로"><option value="">모든 경험</option></select>
 <select id="fWhere" aria-label="현재 거주지"><option value="">모든 거주지</option></select>
-<select id="fMedia" aria-label="기록 형식"><option value="">모든 형식</option><option>글</option><option>음성</option></select>
+<select id="fAge" aria-label="연령"><option value="">모든 연령</option></select>
+<select id="fGender" aria-label="성별"><option value="">모든 성별</option></select>
+<select id="fMedia" aria-label="기록 형식"><option value="">모든 형식</option><option>글</option><option>음성</option><option>후속 질문</option></select>
 <button id="clear" class="simple">초기화</button>
 </div><div class="flex spread stats"><span aria-live="polite" id="entriesCount"></span><label><input type="checkbox" id="mine"> 내 기록만 보기</label></div>
 <div id="entries"></div>
 </div></section>
 </main>
-<footer><div class="wrap"><div><strong>들불을 듣다</strong><p>2027 제주들불축제 아이디어 공모전 비공식 시안</p></div><button class="simple" id="aboutFoot">기록 소개와 다음 질문</button><a href="https://firefestivaljeju.com/" rel="noreferrer" target="_blank">축제 공식 홈페이지 ↗</a></div></footer>
+<footer><div class="wrap"><div><strong>들불을 듣다, 기록이 되다</strong><p>2027 제주들불축제 아이디어 공모전 비공식 시안</p></div><button class="simple" id="aboutFoot">기록 소개와 다음 질문</button><a href="https://firefestivaljeju.com/" rel="noreferrer" target="_blank">축제 공식 홈페이지 ↗</a></div></footer>
 <dialog id="modal" aria-labelledby="modalTitle"><div class="modalhead"><strong id="modalTitle"></strong><button class="simple" id="closeDialog" aria-label="닫기"><svg><use href="#close"/></svg></button></div><div id="modalBody"></div></dialog>
 <div role="status" id="toast" hidden></div>
 <template id="writeForm">
-<form id="contribution">
+<form id="contribution" autocomplete="off">
 <p class="light">체험용 기록은 이 탭에만 보이며 새로고침하면 사라져요. 실제 이름이나 연락처는 적지 마세요.</p>
 <div class="fields">
 <label>연결할 마을<select name="village"><option>어음리</option><option>덕천리</option><option>기타·미상</option></select></label>
 <label>경험 시기<input name="period" placeholder="예) 1980년대, 2026년" maxlength="24"></label>
-<label>경험 경로<select name="kind"></select></label>
+<label>경험 경로<select name="kind"><option value="">선택해 주세요</option></select></label>
 <label>현재 거주지<select name="region"></select></label>
 </div>
-<p class="light" id="linkedQ" aria-live="polite"></p>
+
 <label>이야기 속 장소<input name="where" placeholder="예) 새별오름, 우리 마을 목장" maxlength="45"></label>
-<label>나의 이야기 또는 질문<textarea name="body" maxlength="900" rows="3" placeholder="기억에 남은 장면이나 다음 마을에 묻고 싶은 점을 적어 주세요."></textarea></label>
+<div class="promptQ" id="linkedQ" aria-live="polite"></div>
+<label>나의 이야기<textarea name="body" maxlength="900" rows="3" placeholder="떠오르는 장면을 적거나 아래에서 음성으로 남겨 주세요."></textarea></label>
+<details id="voiceDetails"><summary><svg><use href="#mic"/></svg>직접 녹음 또는 음성 파일 첨부</summary>
+<p class="hint">익명으로 남겨도 목소리로 알아볼 수 있어요. 신원을 숨기려면 글만 남겨 주세요.</p>
+<label class="check"><input type="checkbox" name="recordOK">내 목소리 녹음에 동의합니다</label>
+<div class="flex recording"><button type="button" id="recStart" class="pill dark">녹음 시작</button><button type="button" id="recStop" class="pill outline" disabled>녹음 정지</button></div>
+<p id="recStatus" class="hint"></p>
 <div class="flex fileRow"><label class="pill outline"><svg><use href="#mic"/></svg>녹음 파일 첨부<input type="file" accept="audio/*" name="voice"></label><span class="caption">선택 · 10MB 이하</span></div>
 <div id="attached" hidden><audio controls></audio><button class="simple" type="button">첨부 취소</button></div>
-<p class="hint">익명이어도 목소리로 알아볼 수 있어요. 신원을 숨기려면 글만 남겨 주세요.</p>
+</details>
+<label>후속 질문 <textarea name="follow" rows="2" maxlength="200" placeholder="다음 해에 마을 주민에게 묻고 싶은 질문이 있나요?"></textarea></label>
+<div class="fields"><label>연령 (선택)<select name="age"></select></label><label>성별 (선택)<select name="gender"></select></label></div>
 <div class="fields"><label>이름 표시<select name="mode"><option>익명</option><option>별명</option><option>실명</option></select></label><label id="byLabel" hidden>표시 이름<input name="author" maxlength="18" placeholder="가상의 이름으로 체험"></label></div>
-<label class="check"><input type="checkbox" name="open">운영자 검토 후 공개 요청 체험 <span class="caption">선택</span></label>
-<p class="hint">선택하지 않으면 ‘나만 보기’로 표시돼요. 공개 요청을 선택해도 외부에 게시되지 않아요.</p>
+<label>공개 범위<select name="visibility"><option>나만 보기</option><option>운영자 검토 후 공개</option></select></label>
+<div class="consents">
+<label class="check"><input type="checkbox" name="retain">기록 보존 동의 (시연)</label>
+<label class="check" id="shareBox" hidden><input type="checkbox" name="publish">기록 공개 동의 (시연)</label>
+<label class="check"><input type="checkbox" name="minor">미성년자 참여</label>
+<label class="check" id="guardianBox" hidden><input type="checkbox" name="guardian">보호자 동의 확인 (시연)</label>
+</div>
+<p class="hint">보존과 공개는 각각 선택해요. 이 시안에서는 동의해도 서버로 전송되거나 실제로 공개되지 않아요.</p>
 <p role="alert" class="err" id="err"></p><button type="submit" class="pill dark wide">시안에 기록 남기기</button>
 </form>
 </template>
